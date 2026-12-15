@@ -1,0 +1,61 @@
+{
+  "name": "strapi-remote-dropdown",
+  "version": "0.1.0",
+  "description": "Configurable remote dropdown and multiselect custom fields for Strapi 5",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonyappsorg/strapi-remote-dropdown.git"
+  },
+  "homepage": "https://github.com/tonyappsorg/strapi-remote-dropdown#readme",
+  "bugs": {
+    "url": "https://github.com/tonyappsorg/strapi-remote-dropdown/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "strapi": {
+    "name": "remote-dropdown",
+    "kind": "plugin",
+    "displayName": "Remote dropdown"
+  },
+  "exports": {
+    "./strapi-admin": {
+      "types": "./dist/admin/src/index.d.ts",
+      "source": "./admin/src/index.ts",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "types": "./dist/server/src/index.d.ts",
+      "source": "./server/src/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "LICENSE"],
+  "scripts": {
+    "prebuild": "node scripts/clean-dist.cjs",
+    "build": "strapi-plugin build",
+    "verify": "strapi-plugin verify",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "prepack": "npm run build && npm run verify"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/strapi": "^5.0.0",
+    "react": "^18.0.0",
+    "react-intl": "^6.0.0"
+  },
+  "devDependencies": {
+    "@strapi/sdk-plugin": "6.1.1",
+    "typescript": "^5.0.0"
+  },
+  "keywords": ["strapi", "strapi5", "custom-field", "dropdown", "multiselect"]
+}
